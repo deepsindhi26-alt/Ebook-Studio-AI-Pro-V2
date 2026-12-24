@@ -12,6 +12,6 @@
 | **Phase 20** | Publishing & Export Quality | **COMPLETED** | EPUB/DOCX image dedup, `nav`/`part` lang, `docProps/core.xml`, dynamic alignment, `HR`/`BLOCKQUOTE`/`TH`, Devanagari fallbacks, checkpoint `summary`, `q_notes` approval fix, 8-word/danda repeat consistency; 8/8 Node + 3/3 Python + 8/8 Chrome checks PASS। |
 | **Phase 21** | Tablet UI/UX & PWA Improvement | **COMPLETED** | Favicon (0 404s), mobile `#toast`, ARIA tabs + Arrow keys, sticky `#edDialog .edhead`, `w_output` & cover dirty guards, `maskable` icons, `persist()`, SW `updatefound`, cache `v2.1-p21`; Chrome verified। |
 | **Phase 22** | Code Refactoring & Documentation | **COMPLETED** | Learning Centre updated to 13 lessons (`guide-data.js`, `USER_GUIDE_HI.md`), Lesson 3 fix, `README`/`ARCHITECTURE`/`TESTING`/`RELEASE_GUIDE_HI` synced to V2.1, cache `v2.1-p22`; Chrome verified। |
-| **Phase 23** | Comprehensive Testing & Final Release | Pending Approval | Fix broken Python browser test paths (`Phase11.html`/Chromium), full regression, real-device/Word/EPUBCheck release checklist। |
+| **Phase 23** | Comprehensive Testing & Final Release | **COMPLETED** | `test_browser_util.py` + `requirements-dev.txt`; सभी 7 repo browser tests fixed & **7/7 PASS**; 30 JS syntax, 11 `py_compile`, 8/8 Node, 3/3 `test_server.py`, `build.py` (171 KB) PASS; `PHASE_23_TEST_REPORT.md` व `FINAL_RELEASE_REPORT_V2.1.md` तैयार (score `61/100` → `84/100`)। |
 
-> **नियम:** User के स्पष्ट अनुमोदन के बिना अगला चरण (Phase 17) शुरू नहीं किया जाएगा और `main` branch में कोई merge नहीं किया जाएगा।
+> **नियम:** सभी चरण (Phases 16–23) `development/v2.1` पर पूर्ण हैं। `main` branch (`d1a5aec`) को छुआ नहीं गया है और कोई remote push नहीं किया गया है। Real-device/Word/EPUBCheck/OCR जाँच के बाद ही user `main` में merge करें।

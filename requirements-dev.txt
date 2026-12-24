@@ -1,0 +1,5 @@
+# Optional dev/test dependencies for Ebook Studio AI Pro V2.1
+# Core HTML/PWA app and server.py require zero third-party packages.
+playwright
+pypdf
+python-docx

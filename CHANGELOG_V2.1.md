@@ -2,6 +2,13 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 23: Comprehensive Testing & Final Release] - 2026-12-24
+
+### Added / Fixed
+- **Repeatable Browser Test Helper (`test_browser_util.py`, `requirements-dev.txt`):** Chrome/Chromium auto-detection और `../Ebook_Studio_AI_Pro_V2.html` auto-build helper जोड़ा गया; optional dev deps दस्तावेज़ित।
+- **7 Legacy Repository Browser Tests Repaired:** `smoke_browser.py`, `test_ai_browser.py`, `test_export_browser.py`, `test_guide.py`, `test_samples.py`, `test_release.py`, और `test_education.py` को V2.1 (13 lessons, CSP-safe predicates, stdlib `zipfile`/`ET` DOCX & `core.xml` checks) पर अपडेट करके **7/7 PASS** सत्यापित किया गया।
+- **Final Release Reports:** `PHASE_23_TEST_REPORT.md` और `FINAL_RELEASE_REPORT_V2.1.md` तैयार (V2.0 `61/100` → V2.1 `84/100`, सभी external/device untested सीमाएँ ईमानदारी से दर्ज)।
+
 ## [V2.1 — Phase 22: Code Refactoring & Documentation] - 2026-12-24
 
 ### Added / Changed
