@@ -7,7 +7,7 @@
 |---|---|---|---|
 | **Phase 16** | Critical Bug Fix & Data Protection | **COMPLETED** | BUG-01, BUG-05, raw recovery export, duplicate dialog, `DELETE` guard, backup filename, SW cache bump, Hindi guides updated; 8/8 Node + 2/2 Python + 25/25 Chrome checks PASS। |
 | **Phase 17** | Education Studio Improvement | **COMPLETED** | BUG-02 DOCX overhaul (XML decl, `styles.xml`, Devanagari font, A4/A5/Letter twips, 7 answer lines), half-marks, NFKC/punctuation dup check, `audit()`, `Revision notes` & `Flashcards` modes; 8/8 Node + 2/2 Python + 17/17 Chrome checks PASS। |
-| **Phase 18** | Database & Performance Optimization | Pending Approval | Separate IndexedDB assets store, `renderStats`/`fingerprint` optimization (BUG-07), lookup-table CRC32। |
+| **Phase 18** | Database & Performance Optimization | **COMPLETED** | IndexedDB v2 `assets` store (7.63 MB → 2.6 KB `'books'`, `save` stringify `221→0.4 ms`), `wcCache` stats, fast `fingerprint()` (`233→44–66 ms`), CRC32 lookup table (`242→28 ms`); 8/8 Node + 2/2 Python + 12/12 Chrome checks PASS। |
 | **Phase 19** | AI Integration & Security | Pending Approval | `aiUnknown` lockout fix (BUG-03), `ThreadingHTTPServer` + `localhost` + `Content-Type` charset (BUG-04), security headers + `ex_frame` sandbox (BUG-10), Gemini `models/` support (BUG-11)। |
 | **Phase 20** | Publishing & Export Quality | Pending Approval | EPUB/DOCX image dedup, `nav.xhtml` lang, `core.xml`, image alignment, `Nirmala UI` Devanagari fallbacks, `checkpoint` summary preservation। |
 | **Phase 21** | Tablet UI/UX & PWA Improvement | Pending Approval | Mobile toast status bar, sticky Education dialog header, ARIA tabs, SW update prompt, `maskable` icon, `<link rel="icon">`। |

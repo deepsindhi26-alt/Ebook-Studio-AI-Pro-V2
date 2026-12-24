@@ -2,6 +2,15 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 18: Database & Performance Optimization] - 2026-12-24
+
+### Added / Changed
+- **IndexedDB v2 Separate `assets` Store (BUG-07):** `ebook-studio-db` v1 → v2 in-place upgrade; images stored separately under `book.id:asset.id` with atomic writes, signature caching, and orphan cleanup; `'books'` record reduced from 7.63 MB to 2.6 KB (`>500×` faster stringify, no `JSON.parse()` on save)। JSON backups remain 100% portable with embedded base64 images।
+- **Cached Word Counts (`wcCache`):** `renderStats()` अब केवल बदले हुए chapters को `DOMParser` से parse करता है।
+- **Fast `Quality.fingerprint()`:** बड़ी images पर O(1) `length+head+mid+tail` digest (`233.4 ms → 44.3–65.9 ms`, middle-byte edits detected)।
+- **CRC32 Lookup Table (`export.js`):** 256-entry `Uint32Array` table से 2 MB ZIP CRC32 `242.2 ms → 27.8–31.7 ms` (~8× तेज़)।
+- **Service Worker & Build:** Cache `ebook-studio-v2.1-p17` → `ebook-studio-v2.1-p18`; `../Ebook_Studio_AI_Pro_V2.html` rebuilt (164 KB)।
+
 ## [V2.1 — Phase 17: Education Studio Improvement] - 2026-12-24
 
 ### Fixed
