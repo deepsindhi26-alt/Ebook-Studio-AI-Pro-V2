@@ -1,0 +1,17 @@
+# Development Progress — Ebook Studio AI Pro V2.1
+
+**Active Branch:** `development/v2.1` (Base: V2.0 `main` untouched)  
+**Last Updated:** 2026-12-24  
+
+| Phase | नाम | स्थिति | मुख्य नोट |
+|---|---|---|---|
+| **Phase 16** | Critical Bug Fix & Data Protection | **COMPLETED** | BUG-01, BUG-05, raw recovery export, duplicate dialog, `DELETE` guard, backup filename, SW cache bump, Hindi guides updated; 8/8 Node + 2/2 Python + 25/25 Chrome checks PASS। |
+| **Phase 17** | Education Studio Improvement | Pending Approval | Worksheet DOCX answer lines/styles/Hindi font (BUG-02), fractional marks, NFKC/punctuation duplicate check, Revision notes/Flashcards schema। |
+| **Phase 18** | Database & Performance Optimization | Pending Approval | Separate IndexedDB assets store, `renderStats`/`fingerprint` optimization (BUG-07), lookup-table CRC32। |
+| **Phase 19** | AI Integration & Security | Pending Approval | `aiUnknown` lockout fix (BUG-03), `ThreadingHTTPServer` + `localhost` + `Content-Type` charset (BUG-04), security headers + `ex_frame` sandbox (BUG-10), Gemini `models/` support (BUG-11)। |
+| **Phase 20** | Publishing & Export Quality | Pending Approval | EPUB/DOCX image dedup, `nav.xhtml` lang, `core.xml`, image alignment, `Nirmala UI` Devanagari fallbacks, `checkpoint` summary preservation। |
+| **Phase 21** | Tablet UI/UX & PWA Improvement | Pending Approval | Mobile toast status bar, sticky Education dialog header, ARIA tabs, SW update prompt, `maskable` icon, `<link rel="icon">`। |
+| **Phase 22** | Code Refactoring & Documentation | Pending Approval | Readable formatting, sync all docs to V2.1, remove duplicate HTML guide, add V2 Education lessons to `guide-data.js`। |
+| **Phase 23** | Comprehensive Testing & Final Release | Pending Approval | Fix broken Python browser test paths (`Phase11.html`/Chromium), full regression, real-device/Word/EPUBCheck release checklist। |
+
+> **नियम:** User के स्पष्ट अनुमोदन के बिना अगला चरण (Phase 17) शुरू नहीं किया जाएगा और `main` branch में कोई merge नहीं किया जाएगा।

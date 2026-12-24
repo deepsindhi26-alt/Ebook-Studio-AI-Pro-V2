@@ -142,10 +142,10 @@
 
 ## 11. बैकअप, रिस्टोर और समस्या समाधान
 
-1. Save now के बाद Backup all projects से JSON सुरक्षित रखें।
+1. Save now के बाद Backup all projects से JSON सुरक्षित रखें (फाइल नाम: `ebook-studio-v2-schema9-backup-YYYY-MM-DD.json`)।
 2. नए HTML/ब्राउजर/डिवाइस में Import / merge backup से JSON चुनें।
 3. Chapter चुनकर Version history में पुराना checkpoint देखें और restore करें।
-4. Memory only या Save failed दिखे तो बंद करने से पहले बैकअप लें।
+4. Memory only, Storage full या Save failed दिखे तो बंद करने से पहले बैकअप लें। `Recovery mode` दिखे तो पहले `Export raw corrupted data` से मूल डेटा सुरक्षित करें।
 5. Install विकल्प न दिखे तो HTTPS/localhost जांचें; PDF में फॉन्ट और पेज ब्रेक जांचें।
 
 **उदाहरण:** एक छोटा sample export करें, JSON backup लें और दूसरी browser profile में import करें।
