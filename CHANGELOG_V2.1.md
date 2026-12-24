@@ -2,6 +2,13 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 22: Code Refactoring & Documentation] - 2026-12-24
+
+### Added / Changed
+- **Hindi Learning Centre (`guide-data.js`, `USER_GUIDE_HI.md`):** Lesson 3 की पुरानी PDF/OCR चेतावनी सुधारी गई और नया **Lesson 13 (शिक्षा और प्रश्नपत्र स्टूडियो V2.1)** जोड़ा गया (अब 13 पाठ)।
+- **Core Docs Synced to V2.1:** `README.md`, `ARCHITECTURE.md`, `TESTING.md`, और `RELEASE_GUIDE_HI.md` को Phases 16–22 के साथ अपडेट किया गया।
+- **SW & Build:** Cache `ebook-studio-v2.1-p22`; `../Ebook_Studio_AI_Pro_V2.html` rebuilt (171 KB)।
+
 ## [V2.1 — Phase 21: Tablet UI/UX & PWA Improvement] - 2026-12-24
 
 ### Added / Fixed

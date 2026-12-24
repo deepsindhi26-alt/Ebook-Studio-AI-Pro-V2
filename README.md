@@ -1,4 +1,4 @@
-# Ebook Studio AI Pro — Phase 3
+# Ebook Studio AI Pro — Version 2.1 (development/v2.1)
 
 ## इस्तेमाल करने का तरीका
 HTML edition को Chrome/Edge में खोलें। Android पर HTML खोलना ब्राउज़र और फाइल मैनेजर पर निर्भर है। यदि न खुले तो ZIP का PWA संस्करण HTTPS पर उपलब्ध कराएँ। कंप्यूटर पर ZIP extract करके इस directory में `python -m http.server 8000` चलाएँ और `http://localhost:8000` खोलें। टैबलेट पर installable PWA के लिए trusted HTTPS चाहिए; साधारण LAN HTTP पर्याप्त नहीं है।
@@ -86,3 +86,13 @@ Searchable Hindi Learning Centre: guide-data.js contains 12 lessons; guide-ui.js
 
 ## Version 2.0 RC
 Open Education / Question papers from header. Read EDUCATION_GUIDE_HI.md. Education workspace is separate from books and uses a separate backup. Manual AI JSON workflow, exact marks and duplicate checks, printable HTML, basic DOCX, browser PDF printing. Optional local PDF/DOCX/OCR extraction requires additional dependencies. Existing guide remains available. See TESTING.md for pending tests.
+
+## Version 2.1 (`development/v2.1` — Phases 16–22)
+- **Phase 16 (Data Protection):** Recovery Mode raw corrupted data export (`ebook-studio-raw-recovery-*.json`), `#dupDialog` duplicate prevention for books/samples, `DELETE` confirmation, Education overwrite/autosave protection, dated backup filenames (`ebook-studio-v2-schema9-backup-*.json`).
+- **Phase 17 (Education Studio):** Upgraded Worksheet DOCX (`styles.xml`, Devanagari font, A4/A5/Letter twips, answer lines), `0.5` half-marks exact math, NFKC/punctuation duplicate detection, `Education.audit()` warnings, dedicated `Revision notes` & `Flashcards` modes, meaningful filenames.
+- **Phase 18 (Performance & DB):** IndexedDB v2 separate `assets` store (`book.id:asset.id`), cached `renderStats()` (`wcCache`), fast `Quality.fingerprint()`, IEEE CRC32 lookup table in `export.js`.
+- **Phase 19 (AI & Security):** Non-billed `4xx` errors no longer lock session (`#ai_unlock` manual unlock for uncertain `5xx`/network errors), `ThreadingHTTPServer`, `localhost:8765` + charset-safe `Content-Type`, CSP/security headers, `#ex_frame` sandbox, Gemini `models/` prefix support, single-pass PDF extraction.
+- **Phase 20 (Publishing & Export):** EPUB/DOCX image deduplication, `nav`/`part` `lang`, `docProps/core.xml`, dynamic DOCX image alignment, `HR`/`BLOCKQUOTE`/`TH`, cross-platform Devanagari font fallbacks, checkpoint `summary` preservation, `q_notes` approval fix, 8-word/danda repeat consistency.
+- **Phase 21 (UI/UX & PWA):** `<link rel="icon">` (no 404), mobile `#toast`, ARIA `tablist` + Arrow keys, sticky `#edDialog .edhead`, `w_output` & cover dirty guards, `maskable` icons, `navigator.storage.persist()`, SW `updatefound` notice.
+- **Phase 22 (Docs & Guide):** Hindi Learning Centre updated to 13 lessons (`guide-data.js`, `USER_GUIDE_HI.md`); core docs synced to V2.1. Schema v1–v9 backups remain backward-compatible. See `CHANGELOG_V2.1.md` and `DEVELOPMENT_PROGRESS.md`.
+

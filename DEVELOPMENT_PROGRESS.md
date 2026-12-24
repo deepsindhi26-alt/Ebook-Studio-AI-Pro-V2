@@ -11,7 +11,7 @@
 | **Phase 19** | AI Integration & Security | **COMPLETED** | `aiUnknown` 4xx fix + `#ai_unlock`, `ThreadingHTTPServer` + `localhost` + charset, CSP/headers + `ex_frame` sandbox, Gemini `models/`, single-pass PDF; 8/8 Node + 3/3 Python + 12/12 Chrome/HTTP checks PASS। |
 | **Phase 20** | Publishing & Export Quality | **COMPLETED** | EPUB/DOCX image dedup, `nav`/`part` lang, `docProps/core.xml`, dynamic alignment, `HR`/`BLOCKQUOTE`/`TH`, Devanagari fallbacks, checkpoint `summary`, `q_notes` approval fix, 8-word/danda repeat consistency; 8/8 Node + 3/3 Python + 8/8 Chrome checks PASS। |
 | **Phase 21** | Tablet UI/UX & PWA Improvement | **COMPLETED** | Favicon (0 404s), mobile `#toast`, ARIA tabs + Arrow keys, sticky `#edDialog .edhead`, `w_output` & cover dirty guards, `maskable` icons, `persist()`, SW `updatefound`, cache `v2.1-p21`; Chrome verified। |
-| **Phase 22** | Code Refactoring & Documentation | Pending Approval | Readable formatting, sync all docs to V2.1, remove duplicate HTML guide, add V2 Education lessons to `guide-data.js`। |
+| **Phase 22** | Code Refactoring & Documentation | **COMPLETED** | Learning Centre updated to 13 lessons (`guide-data.js`, `USER_GUIDE_HI.md`), Lesson 3 fix, `README`/`ARCHITECTURE`/`TESTING`/`RELEASE_GUIDE_HI` synced to V2.1, cache `v2.1-p22`; Chrome verified। |
 | **Phase 23** | Comprehensive Testing & Final Release | Pending Approval | Fix broken Python browser test paths (`Phase11.html`/Chromium), full regression, real-device/Word/EPUBCheck release checklist। |
 
 > **नियम:** User के स्पष्ट अनुमोदन के बिना अगला चरण (Phase 17) शुरू नहीं किया जाएगा और `main` branch में कोई merge नहीं किया जाएगा।

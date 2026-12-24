@@ -1,4 +1,4 @@
-# Ebook Studio AI Pro — Phase 11 विस्तृत हिंदी गाइड
+# Ebook Studio AI Pro — V2.1 विस्तृत हिंदी गाइड
 
 ## 1. शुरुआत और इंस्टॉलेशन
 
@@ -40,7 +40,7 @@
 
 **अपेक्षित परिणाम:** रिसर्च नोट और स्रोत सूची सुरक्षित होगी।
 
-**ध्यान दें:** PDF/Word/OCR या स्वतः वेबसाइट सत्यापन अभी नहीं है। Own Sources में बाहरी जानकारी न जोड़ने का निर्देश दें।
+**ध्यान दें:** स्वतः वेबसाइट सत्यापन अभी नहीं है; Education Studio में वैकल्पिक local server द्वारा PDF/DOCX/OCR extraction उपलब्ध है (अतिरिक्त Python/Tesseract टूल आवश्यक)। Own Sources में बाहरी जानकारी न जोड़ने का निर्देश दें।
 
 ## 4. चैप्टर प्लान और एडिटर
 
@@ -170,3 +170,16 @@
 
 **ध्यान दें:** यह अभ्यास है, बिक्री के लिए तैयार पुस्तक नहीं।
 
+## 13. शिक्षा और प्रश्नपत्र स्टूडियो (V2.1)
+
+1. हेडर से Education / Question papers खोलें। `Load practice example` से 5 अंक का नमूना देखें।
+2. कक्षा, विषय, चैप्टर, भाषा, कुल अंक (`0.5` increments सहित), सेट और मोड चुनें (`Worksheet`, `Exam paper`, `Question bank`, `Revision notes`, `Flashcards`)।
+3. Strict chapter mode में अध्याय टेक्स्ट पेस्ट या इंपोर्ट करें। Generate prompt को AI में चलाएं और JSON जवाब पेस्ट करें।
+4. Validate and preview दबाएं — कुल अंक, punctuation/Unicode सामान्यीकृत दोहराव और MCQ/स्रोत चेतावनियां जांची जाएंगी।
+5. Worksheet में answer lines HTML और Word (DOCX) दोनों में मिलती हैं; Answer key checkbox से उत्तर सहित अलग फाइल बनाएं।
+
+**उदाहरण:** Water cycle, Worksheet, A5, 5 अंक (2 + 3); या `Revision notes` / `Flashcards` मोड आजमाएं।
+
+**अपेक्षित परिणाम:** सत्यापित प्रश्नपत्र/वर्कशीट, उत्तर कुंजी या फ्लैशकार्ड (meaningful filename के साथ)।
+
+**ध्यान दें:** Education backup अलग JSON है (`education-backup-YYYY-MM-DD.json`, 5 MB सीमा)। Restore/Sample मौजूदा काम होने पर पुष्टि माँगते हैं।
