@@ -2,6 +2,14 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 21: Tablet UI/UX & PWA Improvement] - 2026-12-24
+
+### Added / Fixed
+- **Favicon & Toast (BUG-16):** `<link rel="icon" href="icon-192.png">` से 404 खत्म; mobile/tablet पर visible `#toast` feedback banner जोड़ा गया।
+- **Accessibility & Layout Polish:** ARIA `tablist`/`tab`/`aria-selected` + `ArrowRight`/`ArrowLeft` navigation; sticky `#edDialog .edhead`; `.savebar` top border/shadow; `#chapters > .pair` layout fix; cleaner `.file input`।
+- **Unsaved Work Guards (BUG-14):** Tab बदलने पर `w_output` सुरक्षित रहता है (same book); Cover Designer में unsaved edits होने पर `Front` ↔ `Back` switch पर `confirm()` चेतावनी।
+- **PWA Enhancement:** `manifest.webmanifest` में `id`, `description`, `"any maskable"` icons; `navigator.storage.persist()`; SW `updatefound` notification; cache `ebook-studio-v2.1-p21`।
+
 ## [V2.1 — Phase 20: Publishing & Export Quality] - 2026-12-24
 
 ### Added / Fixed
