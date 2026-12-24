@@ -2,6 +2,18 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 20: Publishing & Export Quality] - 2026-12-24
+
+### Added / Fixed
+- **EPUB 3 & DOCX Deduplication & Metadata (BUG-15):** Cover + chapter में समान image होने पर अब ZIP में केवल 1 बार store होती है; EPUB `nav.xhtml`/`part*.xhtml` में `xml:lang`+`lang`, `<dc:subject>`, empty `<dc:*>` omitted; DOCX में `docProps/core.xml`, `w:eastAsia="Noto Sans Devanagari"`, dynamic image alignment (`left`/`center`/`right`), `HR`/`BLOCKQUOTE`/`TH` styling।
+- **Cross-Platform Devanagari Font Fallbacks:** `layout-ui.js` में `"Nirmala UI"`, `"Kohinoor Devanagari"`, `FreeSans`/`FreeSerif`, `"Noto Sans Devanagari"`, `Mangal` जोड़े गए।
+- **Checkpoint `summary` Preservation (BUG-08):** `model.js` व `app.js` में version checkpoints अब `summary` save व restore करते हैं (backward-compatible)।
+- **Quality Notes Approval UX (BUG-09):** `q_notes`/`q_report` edit करने पर अब editorial approval रद्द नहीं होता।
+- **Hindi Danda & Repeat Consistency (BUG-13):** `Writing.repeats()` में बिना space `।` split और `Quality.scan()` में 8-word threshold + `NFKC` normalization।
+
+### Changed
+- **SW & Build:** Cache `ebook-studio-v2.1-p20`; `../Ebook_Studio_AI_Pro_V2.html` rebuilt (167 KB)।
+
 ## [V2.1 — Phase 19: AI Integration & Security] - 2026-12-24
 
 ### Fixed & Hardened
