@@ -2,6 +2,20 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 17: Education Studio Improvement] - 2026-12-24
+
+### Fixed
+- **Education Worksheet DOCX (BUG-02):** `word()` में सभी XML parts पर `<?xml version="1.0" encoding="UTF-8"?>`, `word/styles.xml` (`Noto Sans Devanagari` `w:cs`/`w:eastAsia`), selected page size (`A4`/`A5`/`Letter` twips), bold headings, section page breaks, और `<w:pBdr><w:bottom .../>` worksheet answer lines जोड़ी गईं।
+- **Half-marks & Duplicate Check (BUG-12):** Exact `×2` integer math से `0.5` अंक increments support; Unicode `NFKC` + punctuation-stripped duplicate detection (`normQ()`); `Education.audit()` soft warnings (MCQ missing options, Match missing columns, missing source)।
+
+### Added
+- **Dedicated `Revision notes` & `Flashcards` Modes:** अलग prompts, `validateNotes()`, `validateFlashcards()`, और printable HTML/DOCX layouts।
+- **Meaningful Filenames & Devanagari HTML Fonts:** `chapter-mode[-answer-key].docx/.html` filenames और `"Noto Sans Devanagari", "Nirmala UI", ...` font stack।
+
+### Changed
+- **Service Worker:** Cache `ebook-studio-v2.1-p16` → `ebook-studio-v2.1-p17`।
+- **Tests & Docs:** `test_education.js` विस्तारित; `EDUCATION_GUIDE_HI.md` अपडेट; `../Ebook_Studio_AI_Pro_V2.html` rebuilt (161 KB)।
+
 ## [V2.1 — Phase 16: Critical Bug Fix & Data Protection] - 2026-12-24
 
 ### Fixed

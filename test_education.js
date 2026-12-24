@@ -1,1 +1,12 @@
-const E=require('./education.js'),a=require('assert');const q={type:'Short',question:'Test?',answer:'Yes',marks:2,source:'p1'};a.equal(E.validate([{questions:[q]}],2,1)[0].questions.length,1);a.throws(()=>E.validate([{questions:[q]}],3,1));a.throws(()=>E.validate([{questions:[q,q]}],4,1));a.throws(()=>E.validate([{questions:[q]},{questions:[q]}],2,2));console.log('Education checks passed');
+const E=require('./education.js'),a=require('assert');const q={type:'Short',question:'Test?',answer:'Yes',marks:2,source:'p1'};a.equal(E.validate([{questions:[q]}],2,1)[0].questions.length,1);a.throws(()=>E.validate([{questions:[q]}],3,1));a.throws(()=>E.validate([{questions:[q,q]}],4,1));a.throws(()=>E.validate([{questions:[q]},{questions:[q]}],2,2));
+a.equal(E.validate([{questions:[{type:'Short',question:'Q1?',answer:'A1',marks:1.5,source:'p1'},{type:'Short',question:'Q2?',answer:'A2',marks:2.5,source:'p2'}]}],4,1)[0].questions.length,2);
+a.throws(()=>E.validate([{questions:[{type:'Short',question:'Q1?',answer:'A1',marks:1.25,source:'p1'}]}],1.25,1));
+a.throws(()=>E.validate([{questions:[{type:'Short',question:'What is water?',answer:'H2O',marks:1},{type:'Short',question:'What is water',answer:'H2O',marks:1}]}],2,1));
+a.ok(E.audit([{name:'Set 1',questions:[{type:'MCQ',question:'No options here',answer:'A',marks:1,source:''}]}]).length===2);
+a.equal(E.validateNotes([{heading:'Evaporation',points:['Liquid turns to gas'],source:'p1'}]).length,1);
+a.throws(()=>E.validateNotes([{heading:'Evaporation',points:['A']},{heading:'evaporation!',points:['B']}]));
+a.equal(E.validateFlashcards([{front:'Rain',back:'Water falling from clouds',source:'p2'}]).length,1);
+a.throws(()=>E.validateFlashcards([{front:'Rain',back:'A'},{front:'rain?',back:'B'}]));
+a.ok(E.prompt({grade:'5',subject:'Science',chapter:'Water',language:'English',difficulty:'Easy',strict:true,mode:'Revision notes',source:'txt'}).includes('heading'));
+a.ok(E.prompt({grade:'5',subject:'Science',chapter:'Water',language:'English',difficulty:'Easy',strict:true,mode:'Flashcards',source:'txt'}).includes('front'));
+console.log('Education checks passed');
