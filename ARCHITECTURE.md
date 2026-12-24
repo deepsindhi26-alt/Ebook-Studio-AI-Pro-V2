@@ -29,3 +29,12 @@ Existing schema 9 retained; release.js adds browser install prompt and practice 
 Searchable Hindi Learning Centre: guide-data.js contains 12 lessons; guide-ui.js handles navigation, module links, local learning progress and printable HTML guide. Book data schema unchanged. Open Help & samples → विस्तृत स्टेप-बाय-स्टेप गाइड. See USER_GUIDE_HI.md / HTML. JavaScript syntax and seven model suites passed; test_guide.py passed Chromium 390px workflow including download. Actual Android/PWA installation, persistent storage and paid API tests remain pending; no screenshot tutorial yet.
 
 V2: education.js pure validation/prompt module; education-ui.js separate local workspace and export; extract.py optional local document processing; same-origin /api/extract with bounded body. No external OCR requests. DOCX uses existing ZIP writer. PDF uses browser print. No automatic education API integration.
+
+## V2.1 Architecture (`development/v2.1`)
+- IndexedDB `ebook-studio-db` upgraded in-place to v2 with separate `assets` store keyed by `book.id:asset.id` (atomic writes, signature cache, orphan cleanup; `__IDB_ASSET__` sentinel in `workspace/books`, full inline base64 retained in JSON backups and LocalStorage fallback).
+- `server.py`: `ThreadingHTTPServer`, loopback allowlist (`127.0.0.1:8765`, `localhost:8765`), matching `Origin`, charset-safe `Content-Type`, CSP/nosniff/DENY/no-referrer headers, Gemini `models/` normalization.
+- `export.js`: IEEE 802.3 CRC32 lookup table, image deduplication cache across EPUB/DOCX, `docProps/core.xml`, `w:eastAsia`/`w:cs` Devanagari font, dynamic image alignment.
+- `education.js` / `education-ui.js`: exact `×2` half-marks math, `NFKC` duplicate normalization, `Revision notes` & `Flashcards` schemas, upgraded OOXML DOCX with bottom-border answer lines and A4/A5/Letter twips.
+- `app.js`: Recovery Mode raw export (blocks autosave/overwrite), `wcCache` word counts, checkpoint `summary`, `#toast`, ARIA tabs, `navigator.storage.persist()`, SW `updatefound` notice.
+- Full ES-module de-minification is deferred to a dedicated future refactor (V3.0) to avoid risky regressions during V2.1 hardening.
+

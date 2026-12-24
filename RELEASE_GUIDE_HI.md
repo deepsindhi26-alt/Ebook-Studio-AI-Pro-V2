@@ -34,3 +34,11 @@ Developer ZIP को Google Antigravity या अन्य code editor मे�
 
 ## Phase 11 update
 Searchable Hindi Learning Centre: guide-data.js contains 12 lessons; guide-ui.js handles navigation, module links, local learning progress and printable HTML guide. Book data schema unchanged. Open Help & samples → विस्तृत स्टेप-बाय-स्टेप गाइड. See USER_GUIDE_HI.md / HTML. JavaScript syntax and seven model suites passed; test_guide.py passed Chromium 390px workflow including download. Actual Android/PWA installation, persistent storage and paid API tests remain pending; no screenshot tutorial yet.
+
+## V2.1 update (`development/v2.1`)
+- Learning Centre अब **13 पाठों** का है (Lesson 13: शिक्षा और प्रश्नपत्र स्टूडियो)।
+- Backup filename: `ebook-studio-v2-schema9-backup-YYYY-MM-DD.json` (Education: `education-backup-YYYY-MM-DD.json`).
+- Recovery Mode में `Export raw corrupted data` से मूल डेटा सुरक्षित किया जा सकता है।
+- `server.py` अब `ThreadingHTTPServer`, `127.0.0.1:8765` / `localhost:8765`, और security headers (CSP) के साथ चलता है।
+- विवरण के लिए `CHANGELOG_V2.1.md`, `DEVELOPMENT_PROGRESS.md`, और `USER_GUIDE_HI.md` देखें।
+

@@ -9,8 +9,9 @@ def extract(data,name,lang='eng'):
         from pypdf import PdfReader
         reader=PdfReader(io.BytesIO(data))
         if len(reader.pages)>100: raise ValueError('Split PDF into at most 100 pages')
-        text='\n'.join(f'[Page {i+1}]\n'+(p.extract_text() or '') for i,p in enumerate(reader.pages))
-        if not any((p.extract_text() or '').strip() for p in reader.pages): raise ValueError('Scanned PDF: convert pages to images for OCR')
+        pages=[p.extract_text() or '' for p in reader.pages]
+        if not any(t.strip() for t in pages): raise ValueError('Scanned PDF: convert pages to images for OCR')
+        text='\n'.join(f'[Page {i+1}]\n'+t for i,t in enumerate(pages))
     elif ext=='.docx':
         from docx import Document
         with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -22,6 +23,7 @@ def extract(data,name,lang='eng'):
             f=Path(d)/('source'+ext);f.write_bytes(data)
             try: text=subprocess.run(['tesseract',str(f),'stdout','-l',lang],capture_output=True,check=True,timeout=60).stdout.decode('utf-8')
             except FileNotFoundError: raise ValueError('Install Tesseract and selected language pack')
+            except subprocess.TimeoutExpired: raise ValueError('OCR timed out after 60 seconds; use a smaller image')
             except subprocess.CalledProcessError: raise ValueError('OCR failed; check image and installed language pack')
     else: raise ValueError('Unsupported file type')
     if len(text)>180000: raise ValueError('Extracted text too long; split source')
