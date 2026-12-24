@@ -2,6 +2,18 @@
 
 All notable changes on branch `development/v2.1` are documented here. Schema v1–v9 backups remain backward compatible.
 
+## [V2.1 — Phase 19: AI Integration & Security] - 2026-12-24
+
+### Fixed & Hardened
+- **`aiUnknown` Lockout Fix (BUG-03):** HTTP `400/401/403/404/429` अब session lock नहीं करते और अनुमानित cost/count reverse हो जाता है; `5xx`/network errors पर `#ai_unlock` manual unlock बटन जोड़ा गया।
+- **Server Concurrency & Loopback (BUG-04):** `server.py` अब `ThreadingHTTPServer` है, `127.0.0.1:8765` और `localhost:8765` दोनों स्वीकार करता है, और `Content-Type` charset-safe है।
+- **Security Headers & Sandbox (BUG-10):** `CSP`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` जोड़े गए; `#ex_frame` पर `sandbox="allow-modals allow-same-origin"` लगाया गया।
+- **Gemini `models/` Prefix (BUG-11):** `ai.js` और `server.py` में सुरक्षित normalization (`models/../bad` अभी भी rejected)।
+- **Extract & Error Hygiene (BUG-17):** Clean `Invalid JSON request body`, `do_HEAD` `403` consistency, single PDF text extraction pass, और OCR `TimeoutExpired` message।
+
+### Changed
+- **Tests & Build:** `test_ai.js`, `test_server.py` विस्तारित; SW cache `ebook-studio-v2.1-p19`; `../Ebook_Studio_AI_Pro_V2.html` rebuilt (165 KB)।
+
 ## [V2.1 — Phase 18: Database & Performance Optimization] - 2026-12-24
 
 ### Added / Changed
