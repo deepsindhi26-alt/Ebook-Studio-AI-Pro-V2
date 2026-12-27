@@ -37,3 +37,9 @@ Searchable Hindi Learning Centre: guide-data.js contains 12 lessons; guide-ui.js
 
 ## V2 additions
 Passed: all seven inherited Node test groups; new education validation tests; Chromium 390px smoke with mocked localStorage, actual DOCX and answer HTML downloads, strict prompt and wrong marks rejection, old guide access; DOCX extraction function. Browser navigation blocked by administrator, so genuine storage, installed PWA, local HTTP extraction endpoint, PDF printing, live API and physical tablet not verified. OCR and PDF extraction not end-to-end tested. No claim of full production audit.
+
+## V2.1 verification (`development/v2.1` — Phases 16–22)
+- PASS: All 30 `node --check *.js`, 3 Python `py_compile`, 8/8 Node unit suites (`test_education.js` and `test_ai.js` expanded), 3/3 Python server tests (`test_server.py`).
+- PASS (live Chrome E2E on `http://127.0.0.1:8765/`): Phase 16 (25/25), Phase 17 (17/17), Phase 18 (12/12 + before/after benchmark), Phase 19 (12/12 HTTP/CSP/AI), Phase 20 (8/8 EPUB/DOCX/font/summary/quality), Phase 21 (favicon 0 404s, toast, ARIA tabs, sticky edhead, unsaved guards, 4-viewport zero overflow).
+- Pending (Phase 23 / External): Updating legacy Python browser scripts (`Phase11.html`/Chromium path), physical Windows/Android devices, official EPUBCheck, Microsoft Word visual check, system PDF print dialog, `pypdf`/`python-docx`/`tesseract` OCR runtime tests, live paid API calls.
+
